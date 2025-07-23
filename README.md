@@ -1,17 +1,17 @@
 # OAuth2 & OpenID Connect Implementation and Attacks
 
-## 📌 Project Overview
+## Project Overview
 This project covers both **OAuth2 & OpenID Connect (OIDC) implementation** and **security attacks** against these protocols. It includes practical examples of setting up OAuth2/OIDC and demonstrating common attack vectors.
 
-## 🚀 Features
-- 🔑 **OAuth2 Authorization Code Flow Implementation**
-- 🔓 **Common OAuth2/OIDC Attacks (Token Hijacking, Code Injection, etc.)**
-- 🛡 **Mitigation Techniques Against Security Threats**
-- 🏗 **Okta & OpenID Connect Integration**
+## Features
+- **OAuth2 Authorization Code Flow Implementation**
+- **Common OAuth2/OIDC Attacks (Token Hijacking, Code Injection, etc.)**
+- **Mitigation Techniques Against Security Threats**
+- **Okta & OpenID Connect Integration**
 
 ---
 
-## 🛠 Prerequisites
+## Prerequisites
 - [ ] Okta Developer Account ([Sign up for free](https://developer.okta.com/))
 - [ ] Python 3.x installed
 - [ ] OAuth2 Client ID & Secret
@@ -19,7 +19,7 @@ This project covers both **OAuth2 & OpenID Connect (OIDC) implementation** and *
 
 ---
 
-## 🔧 Setup Instructions
+## Setup Instructions
 
 ### 1️⃣ Clone the Repository
 ```bash
