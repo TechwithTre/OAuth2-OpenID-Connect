@@ -1,29 +1,87 @@
 # OAuth 2.0 and OpenID Connect
 
+A business application needs authenticated user sessions and scoped API access without accepting tokens intended for another audience or exposing credentials.
+
+**Status: solution design and lab plan.** Published artifacts currently consist of this project brief. Deployment configuration, executable code, and observed test results are pending.
+
+[Business solution](#business-solution) · [Architecture](#architecture) · [Implementation](#implementation-plan) · [Validation](#validation-matrix) · [Evidence](#evidence-and-business-outcomes)
+
+## Business solution
+
 Secure interactive sign-in and negative testing.
 
-**Status: design notes and lab plan.** This repository currently contains documentation only. Executable scripts, deployment configuration, and recorded test results have not been published here.
+The intended deliverable is a repeatable lab with documented controls, failure handling, and operational handoff. Benefits described here are objectives, not measured production outcomes.
 
-## Engineering approach
+## Architecture
 
-1. Model the client, authorization server, resource server, and redirect boundaries.
-2. Use Authorization Code with PKCE through a maintained protocol library.
-3. Validate redirect handling and CSRF defenses; validate OIDC tokens against issuer, audience, signature, expiry, and nonce requirements.
-4. Test rejected redirect URIs, incorrect PKCE verifiers, expired tokens, and wrong audiences in an isolated lab.
-5. Keep client secrets out of browser code and logs; document token handling and session termination.
+```mermaid
+flowchart LR
+    B[Browser] --> C[Application client]
+    C --> O[Authorization server]
+    O --> C
+    C --> R[Resource server]
+    R --> V[Access token validation]
+```
 
-## Evidence required for a completed lab
+*Proposed lab architecture.*
 
-- Sanitized configuration and architecture showing trust boundaries.
-- Reproducible setup steps with actual dependencies and platform prerequisites.
-- Positive and negative test cases with expected and observed results.
-- Troubleshooting notes tied to captured evidence.
-- Rollback or cleanup steps and known limitations.
+## Engineering decisions
 
-No production outcomes or completed test runs are claimed by this plan.
+- Use Authorization Code with PKCE and maintained libraries for interactive sign-in.
+- Separate ID tokens used by the client from access tokens intended for APIs.
+- Define redirect, issuer, audience, scope, session, and secret-handling boundaries explicitly.
 
-## Technical reference
+## Implementation plan
 
-[Official guidance](https://www.rfc-editor.org/rfc/rfc9700.html) informs this design. It does not certify that the planned lab has been implemented.
+Use a dedicated test environment, synthetic identities, an application you control, and access limited to the work being tested. Record product versions, enabled features, licensing prerequisites, and library versions before execution.
 
-[Return to my IAM profile](https://github.com/TechwTre)
+1. Choose a client type, isolated authorization server, and test API; record their trust boundaries.
+2. Register exact redirect URIs and define minimal API scopes.
+3. Implement the library-managed authorization flow and token validation appropriate to each recipient.
+4. Execute positive and negative cases using synthetic users and non-production credentials.
+5. Document session expiry, logout behavior, key rollover handling, and cleanup.
+
+## Validation matrix
+
+All cases below are **planned, not executed**. Record actual results and evidence before marking a case passed.
+
+| Test | Expected result |
+|---|---|
+| Valid code exchange and permitted API scope | Expected sign-in and API operation succeed |
+| Incorrect PKCE verifier | Code exchange is rejected |
+| Unregistered redirect URI | Authorization request is rejected |
+| Wrong audience or expired access token | API rejects the token |
+| Valid token without required scope | Protected operation is denied |
+| ID token supplied as API credential | API does not accept it as an access token |
+
+## Troubleshooting and rollback
+
+For each failure, capture the timestamp, sanitized correlation identifier, expected behavior, observed behavior, relevant configuration, hypothesis, corrective change, and retest result. Change one variable at a time.
+
+Before changes, record the baseline and a recovery procedure. Stop the pilot if intended users lose access or a denied case succeeds. Restore the previous configuration, repeat baseline checks, and document residual application sessions or access that require separate cleanup.
+
+## Evidence and business outcomes
+
+Track negative-test rejection coverage, scope enforcement, and repeatability of the sign-in and API tests. Establish a baseline and comparable test conditions before reporting improvement.
+
+A completed implementation should include:
+
+- An environment and configuration inventory with secrets and personal data removed.
+- Reproducible setup instructions and any code actually used.
+- Test records containing expected and actual results, date, environment, and evidence references.
+- A failure investigation showing diagnosis, corrective action, and successful retest.
+- An operational handoff covering ownership, recovery, rollback, and cleanup.
+
+Screenshots alone do not establish end-to-end behavior. Pair them with the configuration and test steps needed to reproduce the result.
+
+## References
+
+- [IETF OAuth 2.0 security best current practice](https://www.rfc-editor.org/rfc/rfc9700.html)
+
+## Related IAM projects
+
+- [Okta-MFA-SSO](https://github.com/TechwTre/Okta-MFA-SSO)
+- [ID-Federation-SSO](https://github.com/TechwTre/ID-Federation-SSO)
+- [Passwordless-Auth](https://github.com/TechwTre/Passwordless-Auth)
+
+[Return to Tre Dean's IAM portfolio](https://github.com/TechwTre)
