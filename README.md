@@ -1,51 +1,29 @@
-# OAuth2 & OpenID Connect Implementation and Attacks
+# OAuth 2.0 and OpenID Connect
 
-## Project Overview
-This project covers both **OAuth2 & OpenID Connect (OIDC) implementation** and **security attacks** against these protocols. It includes practical examples of setting up OAuth2/OIDC and demonstrating common attack vectors.
+Secure interactive sign-in and negative testing.
 
-## Features
-- **OAuth2 Authorization Code Flow Implementation**
-- **Common OAuth2/OIDC Attacks (Token Hijacking, Code Injection, etc.)**
-- **Mitigation Techniques Against Security Threats**
-- **Okta & OpenID Connect Integration**
+**Status: design notes and lab plan.** This repository currently contains documentation only. Executable scripts, deployment configuration, and recorded test results have not been published here.
 
----
+## Engineering approach
 
-## Prerequisites
-- [ ] Okta Developer Account ([Sign up for free](https://developer.okta.com/))
-- [ ] Python 3.x installed
-- [ ] OAuth2 Client ID & Secret
-- [ ] Web Application for authentication testing
+1. Model the client, authorization server, resource server, and redirect boundaries.
+2. Use Authorization Code with PKCE through a maintained protocol library.
+3. Validate redirect handling and CSRF defenses; validate OIDC tokens against issuer, audience, signature, expiry, and nonce requirements.
+4. Test rejected redirect URIs, incorrect PKCE verifiers, expired tokens, and wrong audiences in an isolated lab.
+5. Keep client secrets out of browser code and logs; document token handling and session termination.
 
----
+## Evidence required for a completed lab
 
-## Setup Instructions
+- Sanitized configuration and architecture showing trust boundaries.
+- Reproducible setup steps with actual dependencies and platform prerequisites.
+- Positive and negative test cases with expected and observed results.
+- Troubleshooting notes tied to captured evidence.
+- Rollback or cleanup steps and known limitations.
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/yourgithubusername/oauth2-oidc-attacks.git
-cd oauth2-oidc-attacks
-```
+No production outcomes or completed test runs are claimed by this plan.
 
-### 2️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+## Technical reference
 
-### 3️⃣ Configure Environment Variables
-Create a `.env` file in the project root and add:
-```
-OKTA_ORG_URL=https://your-okta-domain.okta.com
-OAUTH2_CLIENT_ID=your_client_id
-OAUTH2_CLIENT_SECRET=your_client_secret
-```
+[Official guidance](https://www.rfc-editor.org/rfc/rfc9700.html) informs this design. It does not certify that the planned lab has been implemented.
 
-### 4️⃣ Run the OAuth2/OIDC Setup & Attack Simulations
-```bash
-python setup_oauth2.py
-python attack_simulations.py
-```
-
----
-
-
+[Return to my IAM profile](https://github.com/TechwTre)
