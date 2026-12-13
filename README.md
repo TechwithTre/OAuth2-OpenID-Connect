@@ -80,8 +80,8 @@ Screenshots alone do not establish end-to-end behavior. Pair them with the confi
 
 ## Related IAM projects
 
-- [Okta-MFA-SSO](https://github.com/TechwTre/Okta-MFA-SSO)
-- [ID-Federation-SSO](https://github.com/TechwTre/ID-Federation-SSO)
-- [Passwordless-Auth](https://github.com/TechwTre/Passwordless-Auth)
+- [Okta-MFA-SSO](https://github.com/TechwithTre/Okta-MFA-SSO)
+- [ID-Federation-SSO](https://github.com/TechwithTre/ID-Federation-SSO)
+- [Passwordless-Auth](https://github.com/TechwithTre/Passwordless-Auth)
 
-[Return to Tre Dean's IAM portfolio](https://github.com/TechwTre)
+[Return to Tre Dean's IAM portfolio](https://github.com/TechwithTre)
